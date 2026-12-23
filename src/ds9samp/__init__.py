@@ -317,13 +317,11 @@ def read_array(path: str | Path, img: ImgInfo) -> np.ndarray:
     return fp[:]
 
 
-def extract_url(
-    url: str, img: ImgInfo | None
-) -> str | np.ndarray | fits.HDUList | None:
-    """Read in the URL and return the values.
+def get_path(url: str) -> str | None:
+    """Extract the path for a local file.
 
-    It relies on heuristics to determine the type of the data pointed
-    to by the URL. Unfortunately this is currently underspecified.
+    If the URL is not local then an error message will be logged and
+    the return will be None.
 
     """
 
@@ -336,7 +334,24 @@ def extract_url(
     if res.scheme != "file":
         error(f"expected file url, not {url}")
         return None
-    path = url2pathname(res.path)
+
+    # Should this return a Path?
+    return url2pathname(res.path)
+
+
+def extract_url(
+    url: str, img: ImgInfo | None
+) -> str | np.ndarray | fits.HDUList | None:
+    """Read in the URL and return the values.
+
+    It relies on heuristics to determine the type of the data pointed
+    to by the URL. Unfortunately this is currently underspecified.
+
+    """
+
+    path = get_path(url)
+    if path is None:
+        return None
 
     # Look at all the DS9 samp commands at
     # https://ds9.si.edu/doc/ref/samp.html
@@ -362,7 +377,7 @@ def extract_url(
             return fh.read()
 
     if path.endswith(".fits"):
-        return fits.open(res.path)
+        return fits.open(path)
 
     if path.endswith(".arr"):
         if img is None:
@@ -961,12 +976,7 @@ class Connection:
             error("SAMP call returned unexpected data")
             return None
 
-        res = urlparse(url)
-        if res.scheme != "file":
-            error(f"expected file url, not {url}")
-            return None
-        path = url2pathname(res.path)
-
+        path = get_path(url)
         if not path.endswith(".fits"):
             warning("expected file url to end in .fits")
 
