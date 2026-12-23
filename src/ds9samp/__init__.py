@@ -330,6 +330,8 @@ def get_path(url: str) -> str | None:
     If the URL is not local then an error message will be logged and
     the return will be None.
 
+    .. versionadded:: 0.1.2
+
     """
 
     res = urlparse(url)
@@ -342,7 +344,10 @@ def get_path(url: str) -> str | None:
         error(f"expected file url, not {url}")
         return None
 
-    # Should this return a Path?
+    # Should this return a Path? This would make semantic sense but
+    # leave for now as the current code should work with both unix and
+    # windows.
+    #
     return url2pathname(res.path)
 
 
@@ -984,6 +989,9 @@ class Connection:
             return None
 
         path = get_path(url)
+        if path is None:
+            return None
+
         if not path.endswith(".fits"):
             warning("expected file url to end in .fits")
 
