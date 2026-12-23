@@ -12,7 +12,7 @@ Error messages will include color (red) unless
 from argparse import ArgumentParser, RawDescriptionHelpFormatter
 import sys
 
-from ds9samp import add_color, ds9samp, list_ds9, VERSION
+from ds9samp import VERSION, add_color, ds9samp, list_ds9
 
 
 def parse(desc):
@@ -221,11 +221,11 @@ Examples:
     if not args.verbose:
         return
 
-    print("")
+    print()
     for client in clients:
         with ds9samp(client=client) as ds9:
             print(f"* client {client}")
             for k, v in ds9.metadata.items():
                 print(f"  {k:10s} {v}")
 
-            print("")
+            print()
