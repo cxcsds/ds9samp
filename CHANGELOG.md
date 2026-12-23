@@ -1,5 +1,17 @@
 # Changes for ds9samp
 
+## Version 0.1.2 - 2026-12-23
+
+Address issue on windows where file names were not being created
+correctly. Thanks to Ben Greiner (@bnavigator) for the diagnosis
+and fix. Centralize the URL parsing code to reflect this fix and
+to catch a potential, but highly unlikely, error case.
+
+Prefer pyvo.samp rather than astropy (and make pyvo a required
+installation target) to avoid deprecation errors when the module
+is loaded. Thanks to Gabe Brammer (@gbrammer) for the diagnosis
+and fix.
+
 ## Version 0.1.1 - 2025-11-05
 
 Minor additions to the documentation on installation and how to
