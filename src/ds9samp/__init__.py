@@ -1034,6 +1034,7 @@ class Connection:
                 # checks.
                 #
                 if isinstance(data, fits.PrimaryHDU):
+                    # ruff thinks that this should really be TypeError
                     raise ValueError(
                         "data must be a table, not a PrimaryHDU"
                     ) from None
